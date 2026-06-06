@@ -1,11 +1,21 @@
-# data validation 
-
-from pydantic import BaseModel,Field
-from typing import List,Dict,Annotated
+from pydantic import BaseModel, Field
+from typing import List, Dict
 
 
 class MongoDBSchema(BaseModel):
-    userr_id:int
-    bio : Annotated[str,Field(example='sdcnk idsknc')]
-    interests: Annotated[List[str],Field(examples={'LLM'})]
-    social_link : Annotated[Dict[str,str],Field(example={"github.":"dvn dkjvn"})]
+
+    user_id: int
+
+    bio: str = Field(
+        example="Backend Developer"
+    )
+
+    interests: List[str] = Field(
+        example=["Python", "FastAPI"]
+    )
+
+    social_link: Dict[str, str] = Field(
+        example={
+            "github": "github.com/abc"
+        }
+    )

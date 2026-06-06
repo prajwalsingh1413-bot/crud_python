@@ -7,8 +7,22 @@ load_dotenv()
 
 uri = os.getenv("MONGO_URI")
 
-client = MongoClient(uri, server_api=ServerApi('1'))
+try:
 
-db = client["abhiram"]
+    client = MongoClient(
+        uri,
+        server_api=ServerApi("1")
+    )
 
-collection = db["user"]
+    client.admin.command("ping")
+
+    print("MongoDB Connected Successfully")
+
+    db = client["abhiram"]
+
+    collection = db["user"]
+
+except Exception as e:
+
+    print("MongoDB Connection Failed")
+    print(e)
